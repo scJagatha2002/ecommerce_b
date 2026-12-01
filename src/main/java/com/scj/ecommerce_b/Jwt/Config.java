@@ -24,7 +24,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public class Config {
 
-    @Value("${app.cors.allowed-origins:http://localhost:3000,https://8eed4ffa.e-commerce-f.pages.dev}")
+    @Value("${app.cors.allowed-origins:http://localhost:3000}")
     private String allowedOrigins;
 
     @Bean
