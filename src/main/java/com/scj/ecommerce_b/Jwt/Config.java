@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.HttpMethod;
 
 
 import static org.springframework.security.config.Customizer.withDefaults;
@@ -32,7 +33,11 @@ public class Config {
         http.sessionManagement((sessionManagement) -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeRequests((authorizeRequests) ->
                         authorizeRequests
-                                .requestMatchers("/api/**").authenticated()
+                                        .requestMatchers(HttpMethod.GET,
+                                                "/api/product/**",
+                                                "/api/review/get/**",
+                                                "/api/rating/get/**").permitAll()
+                                        .requestMatchers("/api/**").authenticated()
                                 .anyRequest().permitAll()
                 )
                 .addFilterBefore(new JWTValidator(), BasicAuthenticationFilter.class)
