@@ -1,0 +1,5 @@
+com\example\ecommerce_b\EcommerceBApplicationTests.class
+com\scj\ecommerce_b\Service\ProductServiceImplementationTest.class
+com\scj\ecommerce_b\Service\ReviewServiceImplementationTest.class
+com\scj\ecommerce_b\Service\CartServiceImplementationTest.class
+com\scj\ecommerce_b\Service\RatingServiceImplementationTest.class

@@ -165,14 +165,13 @@ public class ProductServiceImplementation implements ProductService {
                     .collect(Collectors.toList());
         }
 
-        /*
-         * if (!size.isEmpty()) {
-         * products = products.stream()
-         * .filter(p -> p.getSizes().stream().anyMatch(s -> size.stream().anyMatch(ss ->
-         * ss.equalsIgnoreCase(s.getName())))
-         * .collect(Collectors.toList()));
-         * }
-         */
+        if (size != null && !size.isEmpty()) {
+            products = products.stream()
+                    .filter(p -> p.getSizes() != null && p.getSizes().stream()
+                            .anyMatch(s -> s.getName() != null
+                                    && size.stream().anyMatch(selected -> selected.equalsIgnoreCase(s.getName()))))
+                    .collect(Collectors.toList());
+        }
 
         if (stock != null) {
             if (stock.equals("in-stock")) {

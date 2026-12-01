@@ -10,4 +10,5 @@ public interface CartService {
     public Cart CreateCart(user u);
     public String AddCart(Long userId,AddItemRequest req) throws ProductException;
     public Cart FindUserCard(Long userId);
+    public void clearCart(Long userId);
 }

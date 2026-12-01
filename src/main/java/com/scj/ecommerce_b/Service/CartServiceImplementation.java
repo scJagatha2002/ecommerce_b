@@ -1,6 +1,7 @@
 package com.scj.ecommerce_b.Service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.scj.ecommerce_b.Exceptions.ProductException;
 import com.scj.ecommerce_b.Model.Cart;
@@ -8,6 +9,7 @@ import com.scj.ecommerce_b.Model.CartItem;
 import com.scj.ecommerce_b.Model.Product;
 import com.scj.ecommerce_b.Model.user;
 
+import com.scj.ecommerce_b.Repository.CartItemRepo;
 import com.scj.ecommerce_b.Repository.CartRepo;
 import com.scj.ecommerce_b.Request.AddItemRequest;
 
@@ -15,14 +17,16 @@ import com.scj.ecommerce_b.Request.AddItemRequest;
 public class CartServiceImplementation  implements CartService{
 
     private CartRepo cart_rep;
+    private CartItemRepo cart_item_rep;
     private ProductService productService;
     private CartItemService cartItemService;
 
     
 
-    public CartServiceImplementation(CartRepo cart_rep,  ProductService productService,
-            CartItemService cartItemService) {
+    public CartServiceImplementation(CartRepo cart_rep, CartItemRepo cart_item_rep,
+            ProductService productService, CartItemService cartItemService) {
         this.cart_rep = cart_rep;
+        this.cart_item_rep = cart_item_rep;
         this.productService = productService;
         this.cartItemService = cartItemService;
     }
@@ -79,6 +83,18 @@ public class CartServiceImplementation  implements CartService{
         
 
         return cart_rep.save(cart);
+    }
+
+    @Override
+    @Transactional
+    public void clearCart(Long userId) {
+        Cart cart = cart_rep.findCartByUserId(userId);
+        if (cart == null) {
+            throw new IllegalStateException("Cannot clear cart because it does not exist");
+        }
+
+        cart_item_rep.deleteByCartId(cart.getId());
+        cart_rep.resetTotalsById(cart.getId());
     }
     
 }
