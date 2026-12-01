@@ -49,6 +49,9 @@ public class PaymentController {
     @Value("${stripe.secret-key:}")
     private String stripe_secret_key;
 
+    @Value("${app.frontend-url:http://localhost:3000}")
+    private String frontend_url;
+
     @PostMapping("/{OrderId}")
     public ResponseEntity<PaymentLinkResponse> createCheckoutSession(@PathVariable Long OrderId,
             @RequestHeader("Authorization") String jwt) throws OrderException, UserException, StripeException {
@@ -63,9 +66,9 @@ public class PaymentController {
         long amountInPaise = calculateAmountInPaise(order);
         SessionCreateParams params = SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
-                .setSuccessUrl("http://localhost:3000/payments/" + OrderId
+                .setSuccessUrl(frontend_url.replaceAll("/+$", "") + "/payments/" + OrderId
                         + "?session_id={CHECKOUT_SESSION_ID}")
-                .setCancelUrl("http://localhost:3000/summary?payment=cancelled")
+                .setCancelUrl(frontend_url.replaceAll("/+$", "") + "/summary?payment=cancelled")
                 .setClientReferenceId(OrderId.toString())
                 .putMetadata("orderId", OrderId.toString())
                 .addLineItem(SessionCreateParams.LineItem.builder()

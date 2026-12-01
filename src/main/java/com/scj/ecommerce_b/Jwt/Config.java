@@ -1,6 +1,8 @@
 package com.scj.ecommerce_b.Jwt;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 
 
@@ -22,6 +24,9 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public class Config {
 
+    @Value("${app.cors.allowed-origins:http://localhost:3000,https://8eed4ffa.e-commerce-f.pages.dev}")
+    private String allowedOrigins;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.sessionManagement((sessionManagement) -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -37,7 +42,10 @@ public class Config {
                             @Override
                             public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
                                 CorsConfiguration cfg = new CorsConfiguration();
-                                cfg.setAllowedOrigins(Arrays.asList("http://localhost:3000", "https://8eed4ffa.e-commerce-f.pages.dev/"));
+                                cfg.setAllowedOrigins(Arrays.stream(allowedOrigins.split(","))
+                                        .map(String::trim)
+                                        .filter(origin -> !origin.isEmpty())
+                                        .collect(Collectors.toList()));
                                 cfg.setAllowedMethods(Collections.singletonList("*"));
                                 cfg.setAllowCredentials(true);
                                 cfg.setAllowedHeaders(Collections.singletonList("*"));
